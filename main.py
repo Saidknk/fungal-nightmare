@@ -7,15 +7,9 @@ import random
 
 from check_assets import find_missing_files
 
-# Initialize pygame
-pygame.init()
-
 # Screen settings
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-pygame.display.set_caption("Fungal Nightmare")
-clock = pygame.time.Clock()
 
 # Colors
 DARK_PURPLE = (20, 10, 30)
@@ -30,12 +24,23 @@ CONFIRM_COLOR = (50, 150, 50)
 CANCEL_COLOR = (150, 50, 50)
 TEXT_COLOR = (220, 220, 220)
 
-# Fonts
-title_font = pygame.font.SysFont("arial", 72, bold=True)
-button_font = pygame.font.SysFont("arial", 36, bold=True)
-info_font = pygame.font.SysFont("arial", 18)
-warning_font = pygame.font.SysFont("arial", 28, bold=True)
-dialog_font = pygame.font.SysFont("arial", 22)
+
+def open_window():
+    """Start pygame and create the window and fonts.
+
+    pygame.quit() makes the old window and fonts invalid, so this must run
+    again after each level.
+    """
+    global screen, clock, title_font, button_font, info_font, warning_font, dialog_font
+    pygame.init()
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    pygame.display.set_caption("Fungal Nightmare")
+    clock = pygame.time.Clock()
+    title_font = pygame.font.SysFont("arial", 72, bold=True)
+    button_font = pygame.font.SysFont("arial", 36, bold=True)
+    info_font = pygame.font.SysFont("arial", 18)
+    warning_font = pygame.font.SysFont("arial", 28, bold=True)
+    dialog_font = pygame.font.SysFont("arial", 22)
 
 
 class SporeParticle:
@@ -502,14 +507,14 @@ def run_dungeon_adventure():
         # Actually run the game!
         result = subprocess.run([sys.executable, "lvl2CutScene.py"], cwd=lvl2_dir)
 
-        # Reinitialize pygame after the game closes
-        pygame.init()
+        # Recreate the window and fonts after the game closes
+        open_window()
         return True
 
     except Exception as e:
         print(f"Error: {e}")
-        # Reinitialize pygame even if there's an error
-        pygame.init()
+        # Recreate the window and fonts even if there's an error
+        open_window()
         show_error_message(f"Error: {str(e)}")
         return False
 
@@ -524,14 +529,14 @@ def run_platformer():
         # Run the game
         result = subprocess.run([sys.executable, "wizzerd.py"], cwd=platformer_dir)
 
-        # Reinitialize pygame after the game closes
-        pygame.init()
+        # Recreate the window and fonts after the game closes
+        open_window()
         return True
 
     except Exception as e:
         print(f"Error: {e}")
-        # Reinitialize pygame even if there's an error
-        pygame.init()
+        # Recreate the window and fonts even if there's an error
+        open_window()
         show_error_message(f"Error: {str(e)}")
         return False
 
@@ -599,10 +604,7 @@ def show_missing_files(missing):
 
 
 def main():
-    # Reinitialize display in main to ensure it exists
-    global screen
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    pygame.display.set_caption("Fungal Nightmare")
+    open_window()
 
     missing = find_missing_files()
     if missing:
@@ -626,18 +628,12 @@ def main():
         if result == "dungeon":
             print("Launching Dungeon Adventure...")
             if run_dungeon_adventure():
-                # Recreate the display after returning from game
-                screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-                pygame.display.set_caption("Fungal Nightmare")
                 # Recreate the menu
                 menu = MainMenu()
 
         elif result == "platformer":
             print("Launching Wizzard Platformer...")
             if run_platformer():
-                # Recreate the display after returning from game
-                screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-                pygame.display.set_caption("Fungal Nightmare")
                 # Recreate the menu
                 menu = MainMenu()
 
