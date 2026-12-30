@@ -306,6 +306,11 @@ def rect_hits_any(rect, obstacles) -> bool:
 
 
 # -------------------- SOLDIER --------------------
+# Enemy frames by (folder, scale), loaded once and shared by all enemies.
+# Do not draw on these images. Copy them first.
+enemy_frames = {}
+
+
 class Soldier(pygame.sprite.Sprite):
     # Action indices
     ACT_IDLE = 0
@@ -435,6 +440,9 @@ class Soldier(pygame.sprite.Sprite):
 
             def load_skeleton_animation(folder_name, prefix, scl=scale):
                 """Load individual PNG frames from a skeleton animation folder"""
+                if (folder_name, scl) in enemy_frames:
+                    return enemy_frames[(folder_name, scl)]
+
                 folder_path = os.path.join(enemy_base, folder_name)
                 if not os.path.isdir(folder_path):
                     return None
@@ -461,7 +469,8 @@ class Soldier(pygame.sprite.Sprite):
                 # Process frames: crop alpha and normalize size
                 raw_frames = [crop_alpha(f) for f in frames]
                 uniform = normalize_frames_to_uniform_size(raw_frames, anchor='bottom-center')
-                return scale_frames(uniform, scl)
+                enemy_frames[(folder_name, scl)] = scale_frames(uniform, scl)
+                return enemy_frames[(folder_name, scl)]
 
             # Load skeleton animations
             enemy_idle = load_skeleton_animation('00_idle', 'skeleton-_00_idle')  # 16 frames
