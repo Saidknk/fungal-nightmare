@@ -12,8 +12,9 @@ import sys
 try:
     mixer.init()
     SOUND_OK = True
-except Exception:
+except Exception as e:
     SOUND_OK = False
+    print(f"Warning: the game runs without sound: {e}")
 pygame.init()
 
 SCREEN_WIDTH = 800
@@ -69,7 +70,9 @@ def load_sound(path, volume=0.05):
         s = pygame.mixer.Sound(path)
         s.set_volume(volume)
         return s
-    except Exception:
+    except Exception as e:
+        print(f"Warning: could not load sound '{path}': {e}")
+
         class SilentSound:
             def play(self): pass
 
@@ -79,7 +82,6 @@ def load_sound(path, volume=0.05):
 
 
 jump_fx = load_sound(os.path.join('audio', 'jump.wav'), 0.3)
-shot_fx = load_sound(os.path.join('audio', 'shot.wav'), 0.05)
 sword_fx = load_sound(os.path.join('audio', 'sword.wav'), 0.4)
 mushroom_death_fx = load_sound(os.path.join('audio', 'Mushroom-Death.wav'), 0.5)
 gameover_fx = load_sound(os.path.join('audio', 'gameover.wav'), 0.6)
@@ -623,10 +625,6 @@ class Soldier(pygame.sprite.Sprite):
                 self.direction,
             )
             bullet_group.add(bullet)
-            try:
-                shot_fx.play()
-            except Exception:
-                pass
 
     def damage(self, amount: int):
         """
