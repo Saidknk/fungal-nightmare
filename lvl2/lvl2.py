@@ -16,6 +16,9 @@ TMX_MAP = "map/tmx/Dungeon1.tmx"
 SCREEN_WIDTH, SCREEN_HEIGHT = int(608 * 1.5), int(448 * 1.5)
 ZOOM_FACTOR = 2
 
+# Debug mode turns on test shortcuts. Off unless FUNGAL_DEBUG is set to 1.
+DEBUG = os.environ.get("FUNGAL_DEBUG") == "1"
+
 # --- INIT ---
 pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))  # display must exist first
@@ -985,7 +988,7 @@ def main():
                 continue
 
             elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_F3:
+                if DEBUG and event.key == pygame.K_F3:  # Debug only: show collision outlines
                     debug_draw = not debug_draw
                 elif event.key == pygame.K_r and game_state["game_over"]:
                     reset_level()

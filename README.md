@@ -47,7 +47,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-For testing, set the environment variable `FUNGAL_DEBUG` to `1` before starting the game. In Level 1, F then skips to the Level 2 cutscene. In PowerShell:
+For testing, set the environment variable `FUNGAL_DEBUG` to `1` before starting the game. In Level 1, F then skips to the Level 2 cutscene. In Level 2, F3 shows or hides the collision outlines. In PowerShell:
 
 ```
 $env:FUNGAL_DEBUG = "1"
