@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+.idea/
+.vscode/
+
+# Third-party artwork and sound, see ASSETS.md
+*.png
+*.jpg
+*.wav
+*.mp3
+!docs/screenshots/*.png
