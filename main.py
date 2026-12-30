@@ -5,6 +5,8 @@ import subprocess
 import math
 import random
 
+from check_assets import find_missing_files
+
 # Initialize pygame
 pygame.init()
 
@@ -569,11 +571,44 @@ def show_error_message(message):
                 waiting = False
 
 
+def show_missing_files(missing):
+    """Explain which files are missing, in the terminal and in the window"""
+    max_shown = 8
+    lines = [f"The game cannot start. Missing files: {len(missing)}", ""]
+    lines += missing[:max_shown]
+    if len(missing) > max_shown:
+        lines.append(f"... and {len(missing) - max_shown} more")
+    lines += ["", "The artwork and sound are not part of the repository.",
+              "ASSETS.md lists every file and where to put it."]
+
+    print("\n".join(lines))
+
+    screen.fill(DARK_PURPLE)
+    title = warning_font.render("Missing files", True, WARNING_COLOR)
+    screen.blit(title, (40, 40))
+    for i, line in enumerate(lines):
+        screen.blit(info_font.render(line, True, TEXT_COLOR), (40, 100 + i * 26))
+    hint = info_font.render("Press any key to close", True, (150, 150, 150))
+    screen.blit(hint, (40, SCREEN_HEIGHT - 50))
+    pygame.display.flip()
+
+    while True:
+        event = pygame.event.wait()
+        if event.type in (pygame.QUIT, pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+            return
+
+
 def main():
     # Reinitialize display in main to ensure it exists
     global screen
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     pygame.display.set_caption("Fungal Nightmare")
+
+    missing = find_missing_files()
+    if missing:
+        show_missing_files(missing)
+        pygame.quit()
+        sys.exit(1)
 
     menu = MainMenu()
     running = True

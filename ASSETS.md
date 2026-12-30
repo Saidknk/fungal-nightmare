@@ -4,7 +4,7 @@ The images and sounds of the game are not in this repository, because most of th
 
 Known source: the dungeon tileset of Level 2 is the free "Undead Tileset, Top Down Pixel Art" pack (number 695666) from [CraftPix](https://craftpix.net/). Its [licence](https://craftpix.net/file-licenses/) allows use in games but not sharing the files themselves.
 
-To run the game, put your own files, or the originals from their sources, at these paths:
+To run the game, put your own files, or the originals from their sources, at the paths below. The game reads this list when it starts and tells you which files are missing, so keep one path per line.
 
 ```
 lvl2/audio/attack.mp3
