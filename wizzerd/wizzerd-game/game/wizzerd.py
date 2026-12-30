@@ -26,6 +26,9 @@ pygame.display.set_caption('Wizzerd')
 clock = pygame.time.Clock()
 FPS = 60
 
+# Debug mode turns on test shortcuts. Off unless FUNGAL_DEBUG is set to 1.
+DEBUG = os.environ.get('FUNGAL_DEBUG') == '1'
+
 # define game variables
 GRAVITY = 0.65  # Reduced for smoother, less floaty jumps
 SCROLL_THRESH = 200
@@ -2065,7 +2068,7 @@ def main():
                     elif event.key == pygame.K_d:
                         light_pressed = False
 
-                    elif event.key == pygame.K_f:  # Press F to instantly finish and go to cutscene
+                    elif DEBUG and event.key == pygame.K_f:  # Debug only: skip to the Level 2 cutscene
                         print("🚀 SECRET: Skipping to Level 2 cutscene!")
                         pygame.quit()
                         import subprocess
